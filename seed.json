@@ -1,0 +1,13 @@
+{
+  "demoPassword": "demo-khachsan-2026",
+  "users": [["admin","Quản trị","admin"],["letan","Lễ tân","letan"],["phucvu","Phục vụ","phucvu"],["buongphong","Buồng phòng","buongphong"],["ketoan","Kế toán","ketoan"],["golf","Điều hành golf","golf"]],
+  "roomTypes": [["Standard",600000,2],["Deluxe",900000,2],["Family",1400000,4]],
+  "rooms": [["101",1],["102",1],["103",1],["104",2],["105",2],["201",1],["202",1],["203",2],["204",2],["205",3],["301",2],["302",2],["303",2],["304",3],["305",3]],
+  "tables": [["Bàn 1","Trong nhà",4],["Bàn 2","Trong nhà",6],["Bàn 3","Trong nhà",4],["Bàn 4","Trong nhà",6],["Bàn 5","Sân vườn",4],["Bàn 6","Sân vườn",6],["Bàn 7","Sân vườn",4],["VIP 1","Phòng VIP",12]],
+  "menu": [["Phở bò","Món chính",75000],["Cơm rang hải sản","Món chính",95000],["Gà nướng mật ong","Món chính",280000],["Cá hấp xì dầu","Món chính",350000],["Nem rán","Khai vị",85000],["Gỏi cuốn","Khai vị",70000],["Salad cá ngừ","Khai vị",90000],["Trái cây theo mùa","Tráng miệng",60000],["Chè hạt sen","Tráng miệng",40000],["Cà phê sữa","Đồ uống",35000],["Nước cam","Đồ uống",45000],["Bia lon","Đồ uống",30000],["Nước suối","Đồ uống",15000]],
+  "golf": {
+    "types": [["Khách lẻ",2200000,3200000,1300000,1900000],["Hội viên",600000,900000,350000,500000],["Khách của hội viên",1700000,2500000,1000000,1500000],["Đại lý",1900000,2800000,1100000,1700000]],
+    "caddies": 24, "buggies": 16,
+    "services": [["Thuê bộ gậy",700000],["Thuê giày",150000],["Rổ bóng tập",120000],["Phụ thu đi một mình xe điện",300000]]
+  }
+}

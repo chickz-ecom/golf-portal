@@ -1,0 +1,44 @@
+# Chạy thử: docker compose up -d --build, rồi mở http://localhost:4620
+# Muốn đổi cấu hình thì tạo file .env cạnh file này (mẫu: .env.example).
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: resort_portal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-resort_portal}
+      POSTGRES_DB: resort_portal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U resort_portal"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Chỉ mở trên máy đang chạy. Tài khoản mẫu có mật khẩu công khai nên không mở ra mạng ngoài.
+      - "127.0.0.1:${APP_PORT:-4620}:4620"
+    environment:
+      DATABASE_URL: postgres://resort_portal:${DB_PASSWORD:-resort_portal}@db:5432/resort_portal
+      NODE_ENV: ${NODE_ENV:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      NO_DEMO: ${NO_DEMO:-}
+      MEINVOICE_ENV: ${MEINVOICE_ENV:-test}
+      MEINVOICE_CLIENT_ID: ${MEINVOICE_CLIENT_ID:-}
+      MEINVOICE_CLIENT_SECRET: ${MEINVOICE_CLIENT_SECRET:-}
+      MEINVOICE_TAXCODE: ${MEINVOICE_TAXCODE:-}
+      MEINVOICE_USER: ${MEINVOICE_USER:-}
+      MEINVOICE_PASS: ${MEINVOICE_PASS:-}
+      MEINVOICE_SERIES: ${MEINVOICE_SERIES:-}
+      MEINVOICE_SIGN_TYPE: ${MEINVOICE_SIGN_TYPE:-}
+      AMIS_CLIENT_ID: ${AMIS_CLIENT_ID:-}
+      AMIS_ACCESS_CODE: ${AMIS_ACCESS_CODE:-}
+      AMIS_COMPANY: ${AMIS_COMPANY:-resort}
+volumes:
+  pgdata:
